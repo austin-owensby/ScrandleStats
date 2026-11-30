@@ -25,17 +25,17 @@ try:
         max_value = rating
         
         for historical_data_point in historical_data:
-            date = datetime.strptime(historical_data_point, "%Y-%m-%d")
+            matchup_date = datetime.strptime(historical_data_point, "%Y-%m-%d")
             value = historical_data[historical_data_point]
 
-            if is_friday and date >= first_difficult_friday and date.weekday() == 4:
+            if is_friday and matchup_date >= first_difficult_friday and matchup_date.weekday() == 4:
                 # Do calculations based on these outlier Friday values
                 if value < min_value:
                     min_value = value
                 
                 if value > max_value:
                     max_value = value
-            elif not is_friday and (date < first_difficult_friday or date.weekday() != 4):
+            elif not is_friday and (matchup_date < first_difficult_friday or matchup_date.weekday() != 4):
                 # Do calculations on a normal day
                 if value < min_value:
                     min_value = value
