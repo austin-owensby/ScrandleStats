@@ -2,7 +2,9 @@ name: Get daily score
 on:
   schedule:
     # Run at ~midnight CST every day (~1:00 AM while in daylight savings)
-    - cron: "0 5 * * *"
+    # GitHub actions now regularly fire up to a full day late.
+    # Google says that giving an offset of minutes should help.
+    - cron: "0 5 19 * *"
   workflow_dispatch:
 permissions:
   contents: write
